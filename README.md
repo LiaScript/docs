@@ -2,8 +2,8 @@
 
 author:   André Dietrich
 email:    LiaScript@web.de
-date:     17/11/2026
-version:  42.0.0
+date:     04/12/2026
+version:  42.0.1
 language: en
 narrator: UK English Female
 
@@ -12350,6 +12350,7 @@ dark: false
     --{{0}}--
 You can define how many levels of the table of contents are expanded by default, counted from the top level of your course.
 Possible values are 1 to 6, the default is 2.
+The levels of the tree are counted, not the number of `#`, thus a skipped level (`#` followed by `###`) does not count.
 
 ```md
 <!--
@@ -12358,9 +12359,10 @@ tocDepth: 3
 ```
 
     --{{1}}--
-Like `mode` and `dark`, this value overwrites the user setting when the course is loaded.
-Afterwards, users can change it again in the settings menu under "Table of contents depth".
+This value applies only to your course and does not change the stored setting of the user.
+Users can still choose another depth in the settings menu under "Table of contents depth", which then replaces the value of the course until it is loaded again.
 Choosing a new depth collapses the table of contents again.
+A `tocDepth` within an imported template is ignored.
 
 
 ##### `classroom`
@@ -14505,9 +14507,9 @@ Treat these values as read-only, they are changed by the user via the settings m
 | `font_size`   | `1`, `2`, or `3`                                       |
 | `sound`       | `true`, if the narrator is switched on                 |
 | `audio`       | `rate` and `pitch` of the narrator                     |
-| `tocDepth`    | expanded levels of the table of contents, `1` to `6`   |
+| `tocDepth`    | expanded levels of the table of contents, `1` to `6`, as chosen by the user (not the [`tocDepth`](#tocdepth) of the course header) |
 
-The only exception is `tocDepth`, a template can set it with `LIA.settings.tocDepth = 3`.
+The only exception is `tocDepth`, a template can set it with `LIA.settings.tocDepth = 3`, this replaces the value of the course header and is stored as the setting of the user.
 
 ``` html
 <script>
